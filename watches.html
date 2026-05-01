@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الساعات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span>☰</span>
+    <p data-ar="القائمة" data-en="Menu">القائمة</p>
+  </div>
+
+  <h1 class="logo" data-ar="الساعات" data-en="Watches">الساعات</h1>
+
+  <div class="header-actions">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <a href="cart.html" class="cart-icon">🛒<span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="beauty.html" data-ar="الجمال والعطور" data-en="Beauty & Perfumes">الجمال والعطور</a>
+  <a href="watches.html" data-ar="الساعات" data-en="Watches">الساعات</a>
+  <a href="care.html" data-ar="العناية الشخصية" data-en="Personal Care">العناية الشخصية</a>
+  <a href="iphone.html" data-ar="إكسسوارات الآيفون" data-en="iPhone Accessories">إكسسوارات الآيفون</a>
+  <a href="tv.html" data-ar="التلفزيونات والترفيه" data-en="TVs & Entertainment">التلفزيونات والترفيه</a>
+  <a href="computer.html" data-ar="الكمبيوتر وملحقاته" data-en="Computer & Accessories">الكمبيوتر وملحقاته</a>
+</div>
+
+<div class="settings-menu" id="settingsMenu">
+  <button class="close-btn" onclick="toggleSettings()">×</button>
+
+  <h2 data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
+
+  <label data-ar="اللغة" data-en="Language">اللغة</label>
+  <select onchange="changeLanguage(this.value)">
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+  </select>
+
+  <label data-ar="المظهر" data-en="Theme">المظهر</label>
+  <button onclick="toggleDarkMode()" data-ar="تبديل الوضع الليلي" data-en="Toggle Dark Mode">تبديل الوضع الليلي</button>
+
+  <label data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
+  <div class="font-options">
+    <button onclick="setFont('small')" data-ar="صغير" data-en="Small">صغير</button>
+    <button onclick="setFont('normal')" data-ar="عادي" data-en="Normal">عادي</button>
+    <button onclick="setFont('large')" data-ar="كبير" data-en="Large">كبير</button>
+  </div>
+</div>
+
+<section class="category">
+  <h2 data-ar="منتجات الساعات" data-en="Watches Products">منتجات الساعات</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="ساعة جلد.png" alt="ساعة جلد">
+      <h3 data-ar="ساعة جلد" data-en="Leather Watch">ساعة جلد</h3>
+      <p data-ar="ستايل كلاسيكي أنيق" data-en="Elegant classic style">ستايل كلاسيكي أنيق</p>
+      <span data-ar="35 دينار" data-en="35 JD">35 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة ذكية.png" alt="ساعة ذكية">
+      <h3 data-ar="ساعة ذكية" data-en="Smart Watch">ساعة ذكية</h3>
+      <p data-ar="مميزات متعددة وتصميم عصري" data-en="Multiple features and modern design">مميزات متعددة وتصميم عصري</p>
+      <span data-ar="50 دينار" data-en="50 JD">50 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة ذكية 2.png" alt="ساعة رياضية">
+      <h3 data-ar="ساعة رياضية" data-en="Sport Watch">ساعة رياضية</h3>
+      <p data-ar="مناسبة للرياضة والاستخدام اليومي" data-en="Perfect for sports and daily use">مناسبة للرياضة والاستخدام اليومي</p>
+      <span data-ar="45 دينار" data-en="45 JD">45 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة معدن.png" alt="ساعة معدنية">
+      <h3 data-ar="ساعة معدنية" data-en="Metal Watch">ساعة معدنية</h3>
+      <p data-ar="تصميم فاخر ومتين" data-en="Luxury and durable design">تصميم فاخر ومتين</p>
+      <span data-ar="60 دينار" data-en="60 JD">60 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة ذهبية.png" alt="ساعة ذهبية">
+      <h3 data-ar="ساعة ذهبية" data-en="Gold Watch">ساعة ذهبية</h3>
+      <p data-ar="مظهر فاخر للمناسبات" data-en="Luxury look for occasions">مظهر فاخر للمناسبات</p>
+      <span data-ar="70 دينار" data-en="70 JD">70 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة نسائية.png" alt="ساعة نسائية">
+      <h3 data-ar="ساعة نسائية" data-en="Women Watch">ساعة نسائية</h3>
+      <p data-ar="ناعمة وأنيقة" data-en="Soft and elegant">ناعمة وأنيقة</p>
+      <span data-ar="40 دينار" data-en="40 JD">40 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة رجالية.png" alt="ساعة رجالية">
+      <h3 data-ar="ساعة رجالية" data-en="Men Watch">ساعة رجالية</h3>
+      <p data-ar="عملية ومناسبة لكل يوم" data-en="Practical and suitable for daily use">عملية ومناسبة لكل يوم</p>
+      <span data-ar="42 دينار" data-en="42 JD">42 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة اطفال.png" alt="ساعة أطفال">
+      <h3 data-ar="ساعة أطفال" data-en="Kids Watch">ساعة أطفال</h3>
+      <p data-ar="ألوان جميلة وخفيفة" data-en="Beautiful colors and lightweight">ألوان جميلة وخفيفة</p>
+      <span data-ar="18 دينار" data-en="18 JD">18 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة رقمية.png" alt="ساعة رقمية">
+      <h3 data-ar="ساعة رقمية" data-en="Digital Watch">ساعة رقمية</h3>
+      <p data-ar="سهلة القراءة وعملية" data-en="Easy to read and practical">سهلة القراءة وعملية</p>
+      <span data-ar="28 دينار" data-en="28 JD">28 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ساعة فاخرة.png" alt="ساعة فاخرة">
+      <h3 data-ar="ساعة فاخرة" data-en="Luxury Watch">ساعة فاخرة</h3>
+      <p data-ar="تصميم راقٍ وجودة عالية" data-en="Elegant design and high quality">تصميم راقٍ وجودة عالية</p>
+      <span data-ar="85 دينار" data-en="85 JD">85 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p data-ar="© 2026 جميع الحقوق محفوظة - مشروع جامعي" data-en="© 2026 All Rights Reserved - University Project">
+    © 2026 جميع الحقوق محفوظة - مشروع جامعي
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
